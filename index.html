@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OverPlate — Prototype Surplus Food Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="view-mobile">
+  <!-- Prototype Control Bar (visible when inside app) -->
+  <div id="proto-bar" class="proto-bar hidden" aria-label="Kontrol Prototype">
+    <div class="proto-bar-inner">
+      <div class="proto-brand" onclick="OverPlate.App.goOnboarding()" title="Kembali ke layar awal">
+        <span class="proto-dot"></span>
+        <span>OverPlate <strong>Prototype</strong></span>
+      </div>
+
+      <div class="proto-controls">
+        <!-- Role Switcher -->
+        <div class="proto-pill-group" title="Ganti Peran">
+          <button type="button" class="proto-pill" data-role="buyer" onclick="OverPlate.App.switchRole('buyer')">Buyer</button>
+          <button type="button" class="proto-pill" data-role="merchant" onclick="OverPlate.App.switchRole('merchant')">Merchant</button>
+        </div>
+
+        <!-- Subscription Tier Switcher (Merchant only) -->
+        <div id="proto-tier-group" class="proto-pill-group hidden" title="Ganti Paket Langganan Merchant">
+          <button type="button" class="proto-pill proto-pill-tier" data-tier="free" onclick="OverPlate.App.switchTier('free')">Free</button>
+          <button type="button" class="proto-pill proto-pill-tier" data-tier="basic" onclick="OverPlate.App.switchTier('basic')">Basic</button>
+          <button type="button" class="proto-pill proto-pill-tier" data-tier="pro" onclick="OverPlate.App.switchTier('pro')">Pro</button>
+        </div>
+
+        <!-- Reset Data Button -->
+        <button type="button" class="proto-reset-btn" onclick="OverPlate.App.confirmResetData()" title="Kembalikan data ke kondisi awal mockup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset Data</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Root Stage -->
+  <div id="app-stage" class="app-stage">
+    <!-- Onboarding Screen -->
+    <div id="onboarding-root" class="onboarding-root"></div>
+
+    <!-- Main App Shell (Mobile Frame) -->
+    <div id="app-shell" class="app-shell hidden">
+      <!-- Main Viewport -->
+      <div class="app-viewport">
+        <div id="app-content" class="app-content"></div>
+        <!-- Mobile Bottom Nav (only visible in mobile mode) -->
+        <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi Utama"></nav>
+      </div>
+
+      <!-- Modal / Drawer Container (inside app-shell so it stays within mobile frame) -->
+      <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+      <!-- Toast Banner Container -->
+      <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/buyer.js"></script>
+  <script src="js/merchant.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
